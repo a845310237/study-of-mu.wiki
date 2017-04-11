@@ -1,6 +1,6 @@
 ##js接口实现方法
 ###注释申明+辅助类Interface及Interface.ensureImplements（填鸭式）
-  //Interfaces
+ ` //Interfaces
   var Composite = new Interface('Composite',['add','remove','getChild']);
   var FormItem = new Interface('FormItem',['save']);
  
@@ -53,4 +53,4 @@
       }
     }
     
-  };
+  };`
