@@ -11,7 +11,7 @@
   
   ...
   
-  function addForm(formInstance) {
+    function addForm(formInstance) {
     Interface.ensureImplements(formInstance,Composite,FormItem);
     //This function will throw an error if a require method is not implemented,
     //halting execution of the function
