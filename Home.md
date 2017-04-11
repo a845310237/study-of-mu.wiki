@@ -1,5 +1,8 @@
 ##js接口实现方法
+
 ###注释申明+辅助类Interface及Interface.ensureImplements（填鸭式）
+
+
  ` //Interfaces
   var Composite = new Interface('Composite',['add','remove','getChild']);
   var FormItem = new Interface('FormItem',['save']);
@@ -10,7 +13,6 @@
   };
   
   ...
-  
     function addForm(formInstance) {
     Interface.ensureImplements(formInstance,Composite,FormItem);
     //This function will throw an error if a require method is not implemented,
@@ -19,7 +21,8 @@
     ..
     }
 ###Interface类
-  var Interface = function(name,methods) {
+
+    var Interface = function(name,methods) {
     if(arguments.length != 2) {
       throw new Error("Interface constructor called width" + arguments.length + "arguments,but expected exactly 2.");
    
