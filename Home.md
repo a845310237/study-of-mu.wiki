@@ -2,17 +2,14 @@
 
 ###注释申明+辅助类Interface及Interface.ensureImplements（填鸭式）
 
-
- ` //Interfaces
-  var Composite = new Interface('Composite',['add','remove','getChild']);
-  var FormItem = new Interface('FormItem',['save']);
- 
-  //CompositeForm Class
-  var CompositeForm = function(id,method,action) {//implements Composite, FormItem
-  ...
-  };
-  
-  ...
+    //Interfaces
+    var Composite = new Interface('Composite',['add','remove','getChild']);
+    var FormItem = new Interface('FormItem',['save']);
+    //CompositeForm Class
+    var CompositeForm = function(id,method,action) {//implements Composite, FormItem
+    ...
+    };
+    ...
     function addForm(formInstance) {
     Interface.ensureImplements(formInstance,Composite,FormItem);
     //This function will throw an error if a require method is not implemented,
@@ -20,6 +17,7 @@
     //All code beneath this line will be executed ony if the checks pass.
     ..
     }
+
 ###Interface类
 
     var Interface = function(name,methods) {
@@ -36,16 +34,17 @@
       }
       this.method.push(methods[i]);
     }
-  };
-  Interface.ensureImplements = function(object) {
+    };
+    Interface.ensureImplements = function(object) {
     if(arguments.length < 2) {
-      throw new  Error("Function Interface.ensureImplements called with"+arguments.length + "arguments,but expected at least 2.");
+      throw new  Error("Function Interface.ensureImplements called with"+arguments.length + "arguments,but expected at 
+    least 2.");
       }
     for(var i = 1,len = arguments.length;i < len ;i++){
       var interface = arguments[i];
       if(interface.constructor !== Interface) {
-        throw new Error("Function Interface.ensureImplements expects arguments two and above to be instances of Interface.");
-        
+        throw new Error("Function Interface.ensureImplements expects arguments two and above to be instances of 
+    Interface.");
       }
       for(var j = 0,methodsLen = interface.methods.length;j < methodsLen;j++) {
         var method = interface.methods[j];
@@ -56,4 +55,4 @@
       }
     }
     
-  };`
+    };
